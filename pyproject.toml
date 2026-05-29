@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sjtu-radar-dataset-tools"
+version = "0.1.0"
+description = "Prepare camera-aligned sparse depth and radar projection previews from ROS1 bags."
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "opencv-python",
+  "pyyaml",
+  "rosbags>=0.10.0",
+  "scipy",
+  "tqdm",
+  "typer>=0.12.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+hap-project-bag = "hap_projection.cli:app"
+hap-split-bag = "hap_projection.cli_split:app"
+hap-custommsg-to-pc2 = "hap_projection.cli_convert:app"
+hap-register-lidars = "hap_projection.cli_register:app"
+hap-export-depth = "hap_projection.cli_export_depth:app"
+hap-project-pc2 = "hap_projection.cli_project_pc2:app"

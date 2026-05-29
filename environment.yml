@@ -1,0 +1,14 @@
+name: hap-projection
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - numpy
+  - opencv
+  - pyyaml
+  - scipy
+  - tqdm
+  - pip
+  - pip:
+      - rosbags>=0.10.0
+      - typer>=0.12.0
